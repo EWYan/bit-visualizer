@@ -295,7 +295,34 @@
             .cell { width: 30px; font-size: 1rem; }
             .input-group { min-width: 100%; }
         }
+        /* Busuanzi Statistics */
+        .busuanzi-stats {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .busuanzi-stats span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .busuanzi-stats .busuanzi-value {
+            color: var(--primary);
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+        }
     </style>
+    <!-- 不蒜子统计 -->
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 </head>
 <body>
 
@@ -364,6 +391,18 @@
         
         <div style="margin-top: 15px; text-align: center; color: #64748b; font-size: 0.9rem;">
             💡 提示：直接点击上方方格中的 <b style="color: var(--primary);">0</b> 或 <b style="color: var(--primary);">1</b> 可切换该位状态
+        </div>
+        <!-- 不蒜子访问统计 -->
+        <div class="busuanzi-stats">
+            <span id="busuanzi_container_site_pv">
+                👁️ 本站总访问量 <span class="busuanzi-value" id="busuanzi_value_site_pv">-</span> 次
+            </span>
+            <span id="busuanzi_container_site_uv">
+                👤 本站访客数 <span class="busuanzi-value" id="busuanzi_value_site_uv">-</span> 人
+            </span>
+            <span id="busuanzi_container_page_pv">
+                📄 本文阅读量 <span class="busuanzi-value" id="busuanzi_value_page_pv">-</span> 次
+            </span>
         </div>
     </div>
 
