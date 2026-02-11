@@ -15,6 +15,7 @@
             --bit-off-bg: #f8f9fa;
             --bit-off-text: #9ca3af;
             --danger: #ef476f;
+            --success: #10b981;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -120,6 +121,8 @@
 
         .btn-danger { background: #fff0f1; color: var(--danger); border: 1px solid #ffcdd2; }
         .btn-danger:hover { background: #ffebee; }
+        
+        .btn-success { background: var(--success); color: white; }
 
         /* Dashboard Info */
         .dashboard {
@@ -186,10 +189,6 @@
             gap: 4px;
         }
 
-        .row-label {
-            display: flex;
-        }
-
         .row-bits {
             display: flex;
             height: 60px;
@@ -199,17 +198,10 @@
             display: flex;
             flex-direction: column;
             margin-right: 8px; /* Byte separator */
-            position: relative;
         }
+        .bit-group:nth-child(2n) { margin-right: 16px; }
         
-        /* 4 bits separator */
-        .bit-group:nth-child(2n) {
-             margin-right: 16px; /* Nibble separator styling */
-        }
-        
-        .bit-group-inner {
-            display: flex;
-        }
+        .bit-group-inner { display: flex; }
 
         .cell {
             width: 36px;
@@ -218,7 +210,6 @@
             align-items: center;
             border-right: 1px solid #f1f5f9;
         }
-        
         .cell:last-child { border-right: none; }
 
         .cell.index {
@@ -240,28 +231,12 @@
             border-top: none;
         }
 
-        /* Bit States */
-        .cell.bit[data-val="0"] {
-            background: var(--bit-off-bg);
-            color: var(--bit-off-text);
-        }
-        
-        .cell.bit[data-val="0"]:hover {
-            background: #e2e8f0;
-            color: #64748b;
-        }
+        .cell.bit[data-val="0"] { background: var(--bit-off-bg); color: var(--bit-off-text); }
+        .cell.bit[data-val="0"]:hover { background: #e2e8f0; color: #64748b; }
 
-        .cell.bit[data-val="1"] {
-            background: var(--bit-on-bg);
-            color: var(--bit-on-text);
-            box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1);
-        }
+        .cell.bit[data-val="1"] { background: var(--bit-on-bg); color: var(--bit-on-text); box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1); }
+        .cell.bit[data-val="1"]:hover { filter: brightness(1.05); }
 
-        .cell.bit[data-val="1"]:hover {
-            filter: brightness(1.05);
-        }
-
-        /* Byte markers */
         .byte-label {
             text-align: center;
             font-size: 0.7rem;
@@ -269,6 +244,110 @@
             border-bottom: 2px solid #e2e8f0;
             margin-bottom: 4px;
             padding-bottom: 2px;
+        }
+
+        /* --- History Section Styles --- */
+        .history-container {
+            margin-top: 25px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .history-header h3 {
+            font-size: 1.1rem;
+            color: #475569;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .history-list {
+            list-style: none;
+            max-height: 350px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .history-list::-webkit-scrollbar { width: 6px; }
+        .history-list::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 3px; }
+
+        .history-item {
+            display: flex;
+            flex-direction: column;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            background: #f8fafc;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .history-item:hover {
+            background: #fff;
+            border-color: var(--primary-light);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transform: translateY(-1px);
+        }
+
+        .h-expr {
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 4px;
+        }
+
+        .h-meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        .h-result {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .h-val-hex {
+            color: var(--primary);
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+        }
+
+        .h-val-dec {
+            color: #64748b;
+        }
+
+        .h-time {
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+
+        .h-arrow {
+            color: #cbd5e1;
+            margin-right: 5px;
+            font-size: 0.8rem;
         }
 
         .error-toast {
@@ -282,20 +361,9 @@
             border-radius: 50px;
             box-shadow: 0 4px 12px rgba(239, 71, 111, 0.3);
             display: none;
-            animation: slideUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             z-index: 1000;
         }
-
-        @keyframes slideUp {
-            from { transform: translate(-50%, 100%); opacity: 0; }
-            to { transform: translate(-50%, 0); opacity: 1; }
-        }
-
-        @media (max-width: 768px) {
-            .cell { width: 30px; font-size: 1rem; }
-            .input-group { min-width: 100%; }
-        }
-        /* Busuanzi Statistics */
+        
         .busuanzi-stats {
             margin-top: 20px;
             padding-top: 20px;
@@ -308,33 +376,19 @@
             gap: 20px;
             flex-wrap: wrap;
         }
-
-        .busuanzi-stats span {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .busuanzi-stats .busuanzi-value {
-            color: var(--primary);
-            font-weight: 600;
-            font-family: 'Courier New', monospace;
-        }
+        .busuanzi-stats .busuanzi-value { color: var(--primary); font-weight: 600; font-family: 'Courier New', monospace; }
     </style>
-    <!-- 不蒜子统计 -->
     <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 </head>
 <body>
 
     <div class="container">
-        <h1>
-            <span>🔢</span> 比特可视化
-        </h1>
+        <h1><span>🔢</span> 比特可视化</h1>
         
         <div class="controls-wrapper">
             <div class="input-group">
-                <label for="inputNum">输入数值 (支持 0xHex, 0bBin, Dec)</label>
-                <input type="text" id="inputNum" placeholder="例如: 42, 0xFF, 0b1010" value="0">
+                <label for="inputNum">输入数值 (支持算式: 10+20, 1<<4, 0xFF)</label>
+                <input type="text" id="inputNum" placeholder="例如: 1 << 4 | 1" value="0" autocomplete="off">
             </div>
             
             <div class="input-group" style="flex: 0 0 120px;">
@@ -348,6 +402,9 @@
             </div>
 
             <div class="action-buttons">
+                <button class="btn-primary" id="btnSave" onclick="manualSave()" title="保存算式和结果 (Enter)">
+                    💾 保存
+                </button>
                 <button class="btn-outline" onclick="opShiftLeft()" title="左移 (<< 1)">
                     &lt;&lt;
                 </button>
@@ -363,193 +420,193 @@
 
         <div class="dashboard">
             <div class="stat-card">
-                <div class="stat-label">Unsigned Decimal (无符号十进制)</div>
+                <div class="stat-label">Unsigned Decimal</div>
                 <div class="stat-value" id="valUnsigned">0</div>
                 <div class="copy-btn" onclick="copyToClip('valUnsigned')">📋</div>
             </div>
             <div class="stat-card">
-                <div class="stat-label">Signed Decimal (有符号十进制)</div>
+                <div class="stat-label">Signed Decimal</div>
                 <div class="stat-value" id="valSigned">0</div>
                 <div class="copy-btn" onclick="copyToClip('valSigned')">📋</div>
             </div>
             <div class="stat-card">
-                <div class="stat-label">Hexadecimal (十六进制)</div>
+                <div class="stat-label">Hexadecimal</div>
                 <div class="stat-value" id="valHex" style="color: var(--primary);">0x0</div>
                 <div class="copy-btn" onclick="copyToClip('valHex')">📋</div>
             </div>
             <div class="stat-card">
-                <div class="stat-label">Binary (二进制)</div>
+                <div class="stat-label">Binary</div>
                 <div class="stat-value" id="valBin" style="font-size: 0.9rem;">0b0</div>
                 <div class="copy-btn" onclick="copyToClip('valBin')">📋</div>
             </div>
         </div>
 
         <div class="scroll-wrapper">
-            <div class="bit-container" id="bitContainer">
-                </div>
+            <div class="bit-container" id="bitContainer"></div>
         </div>
         
         <div style="margin-top: 15px; text-align: center; color: #64748b; font-size: 0.9rem;">
-            💡 提示：直接点击上方方格中的 <b style="color: var(--primary);">0</b> 或 <b style="color: var(--primary);">1</b> 可切换该位状态
+            💡 提示：点击方格 <b style="color: var(--primary);">0/1</b> 切换状态 | 只有按 <b>保存</b> 或 <b>Enter</b> 才会记录历史
         </div>
-        <!-- 不蒜子访问统计 -->
+
+        <div class="history-container">
+            <div class="history-header">
+                <h3>📜 计算历史 (点击条目回填)</h3>
+                <button class="btn-outline" style="padding: 4px 12px; font-size: 0.8rem;" onclick="clearHistory()">
+                    🗑️ 清空
+                </button>
+            </div>
+            <ul class="history-list" id="historyList">
+                <li style="text-align:center; color:#ccc; padding:10px;">暂无历史记录</li>
+            </ul>
+        </div>
+
         <div class="busuanzi-stats">
-            <span id="busuanzi_container_site_pv">
-                👁️ 本站总访问量 <span class="busuanzi-value" id="busuanzi_value_site_pv">-</span> 次
-            </span>
-            <span id="busuanzi_container_site_uv">
-                👤 本站访客数 <span class="busuanzi-value" id="busuanzi_value_site_uv">-</span> 人
-            </span>
-            <span id="busuanzi_container_page_pv">
-                📄 本文阅读量 <span class="busuanzi-value" id="busuanzi_value_page_pv">-</span> 次
-            </span>
+            <span id="busuanzi_container_site_pv">👁️ PV: <span class="busuanzi-value" id="busuanzi_value_site_pv">-</span></span>
+            <span id="busuanzi_container_site_uv">👤 UV: <span class="busuanzi-value" id="busuanzi_value_site_uv">-</span></span>
         </div>
     </div>
 
     <div class="error-toast" id="errorToast"></div>
 
     <script>
-        // State
+        // --- State ---
         let currentBigInt = 0n;
         let currentBits = 32;
+        const HISTORY_KEY = 'bit_visualizer_history_v3'; // 更新key
+        const MAX_HISTORY = 50;
 
-        // Elements
+        // --- Elements ---
         const elInput = document.getElementById('inputNum');
         const elBitMode = document.getElementById('bitMode');
         const elContainer = document.getElementById('bitContainer');
+        const elHistoryList = document.getElementById('historyList');
 
-        // Init
+        // --- Init ---
         window.addEventListener('load', () => {
             handleInput();
+            renderHistoryUI();
         });
 
+        // Event Listeners
         elInput.addEventListener('input', () => handleInput());
+        
+        elInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                handleInput(); 
+                manualSave(); // 仅 Enter 触发保存
+            }
+        });
+
         elBitMode.addEventListener('change', () => {
             currentBits = parseInt(elBitMode.value);
-            // Mask current value to new bit width
             maskCurrentValue();
-            updateUI(false); // Don't update input field to avoid interrupting typing
+            updateUI(false); 
         });
 
-        // Core Logic
+        // --- Core Logic ---
         function handleInput() {
             const raw = elInput.value.trim();
             if (!raw) return;
 
             try {
-                // 允许用户输入类似 "0x100 + 4" 或 "(1 << 4) | 1" 的表达式
-                // 注意：生产环境建议使用更安全的数学解析库，demo环境可以用 Function 构造器代替 eval
-                // 这里做一个简单的预处理，替换 0x 为 JS 可识别的 hex
-                
-                // 这是一个简化的演示，实际需要更严谨的 Parser
-                // 比如支持 input: "0xFF + 1"
                 const cleanRaw = raw.replace(/0b/gi, '0b').replace(/0x/gi, '0x');
-                
-                // 使用 Function 构造器安全执行数学运算
-                // 仅在本地工具类应用中使用，严禁用于服务端
+                // 安全执行算式
                 const result = new Function('return ' + cleanRaw)();
                 
-                let val = BigInt(result);
+                let val;
+                if (typeof result === 'bigint') {
+                    val = result;
+                } else {
+                    val = BigInt(Math.floor(Number(result)));
+                }
                 
                 currentBigInt = val;
                 maskCurrentValue();
-                updateUI(true); 
+                updateUI(true); // true: 不更新输入框，保留用户输入的算式
                 hideError();
             } catch (e) {
-                // 解析失败时不报错，等待用户输完
+                // 静默失败
             }
         }
-        // Apply bitmask based on current bit width
+
         function maskCurrentValue() {
             const maxVal = (1n << BigInt(currentBits)) - 1n;
-            // Keep lower N bits
             currentBigInt = currentBigInt & maxVal;
         }
 
-        // Toggles a specific bit
         function toggleBit(index) {
             const mask = 1n << BigInt(index);
-            // XOR to toggle
             currentBigInt = currentBigInt ^ mask;
             maskCurrentValue();
-            updateUI(false); // Update fields, but re-generate grid
+            updateUI(false); // 更新输入框为 Hex
+            // REMOVED: addToHistory() - 纯交互不保存
         }
 
-        // Operations
+        // --- Operations ---
         function opShiftLeft() {
             currentBigInt = currentBigInt << 1n;
             maskCurrentValue();
-            updateUI(false);
+            updateUI(false); // 更新输入框为结果 Hex
+            // REMOVED: addToHistory()
         }
 
         function opShiftRight() {
             currentBigInt = currentBigInt >> 1n;
             maskCurrentValue();
             updateUI(false);
+            // REMOVED: addToHistory()
         }
 
         function opNot() {
             currentBigInt = ~currentBigInt;
             maskCurrentValue();
             updateUI(false);
+            // REMOVED: addToHistory()
         }
 
         function opClear() {
             currentBigInt = 0n;
             updateUI(false);
+            // REMOVED: addToHistory()
         }
 
-        // UI Updates
+        // --- UI Updates ---
         function updateUI(skipInputUpdate) {
             const maxVal = (1n << BigInt(currentBits)) - 1n;
-            const val = currentBigInt & maxVal; // Ensure unsigned view for logic
+            const val = currentBigInt & maxVal;
 
-            // 1. Update Input (if needed, e.g. after button click)
             if (!skipInputUpdate) {
                 elInput.value = "0x" + val.toString(16).toUpperCase();
             }
 
-            // 2. Update Dashboard Stats
             document.getElementById('valUnsigned').textContent = val.toString();
             
-            // Calculate Signed Value
             let signedVal = val;
             const signBit = 1n << BigInt(currentBits - 1);
             if ((val & signBit) !== 0n) {
-                // If sign bit is 1, calculate two's complement negative
                 signedVal = val - (1n << BigInt(currentBits));
             }
             document.getElementById('valSigned').textContent = signedVal.toString();
 
-            document.getElementById('valHex').textContent = "0x" + val.toString(16).toUpperCase().padStart(Math.ceil(currentBits/4), '0');
+            const nibbles = Math.ceil(currentBits/4);
+            document.getElementById('valHex').textContent = "0x" + val.toString(16).toUpperCase().padStart(nibbles, '0');
             
-            // Format binary with spaces every 4 bits for readability
             let binStr = val.toString(2).padStart(currentBits, '0');
-            // Add space every 4 chars
-            // binStr = binStr.match(/.{1,4}/g).join(' '); 
-            // Stick to raw for copy, maybe format visually later if needed.
             document.getElementById('valBin').textContent = "0b" + binStr;
 
-            // 3. Render Grid
             renderGrid(val);
         }
 
         function renderGrid(val) {
             elContainer.innerHTML = '';
-            
             const rowWrapper = document.createElement('div');
             rowWrapper.className = 'bit-row-wrapper';
-
-            // We render from MSB (left) to LSB (right)
-            // But we group them into Bytes (8 bits)
             
             let html = '<div class="row-bits">';
 
             for (let i = currentBits - 1; i >= 0; i--) {
                 const bitVal = (val >> BigInt(i)) & 1n;
-                const isByteStart = (i + 1) % 8 === 0;
-                
-                // Group start
                 if ((i + 1) % 4 === 0) {
                    html += `<div class="bit-group">`;
                    if ((i + 1) % 8 === 0) {
@@ -561,7 +618,6 @@
                    html += `<div class="bit-group-inner">`;
                 }
 
-                // Cell
                 html += `
                     <div style="display:flex; flex-direction:column;">
                         <div class="cell index">${i}</div>
@@ -574,18 +630,111 @@
                     </div>
                 `;
 
-                // Group end
                 if (i % 4 === 0) {
-                    html += `</div></div>`; // close inner and group
+                    html += `</div></div>`;
                 }
             }
-
             html += '</div>';
             rowWrapper.innerHTML = html;
             elContainer.appendChild(rowWrapper);
         }
 
-        // Utils
+        // --- History Logic ---
+        function getHistory() {
+            const raw = localStorage.getItem(HISTORY_KEY);
+            return raw ? JSON.parse(raw) : [];
+        }
+
+        // expressionStr: 用户在输入框里敲的内容
+        function addToHistory(valBigInt, expressionStr) {
+            const maxVal = (1n << BigInt(currentBits)) - 1n;
+            const finalVal = valBigInt & maxVal;
+            
+            const hexStr = "0x" + finalVal.toString(16).toUpperCase();
+            const decStr = finalVal.toString();
+            
+            // 默认用 Hex
+            let expr = expressionStr || hexStr;
+
+            let list = getHistory();
+
+            // 查重：如果表达式和结果都一样，就不存了
+            if (list.length > 0 && list[0].hex === hexStr && list[0].expr === expr) {
+                return;
+            }
+
+            const record = {
+                expr: expr,
+                hex: hexStr,
+                dec: decStr,
+                time: new Date().toLocaleTimeString()
+            };
+
+            list.unshift(record);
+            if (list.length > MAX_HISTORY) list.pop();
+
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+            renderHistoryUI();
+        }
+
+        function manualSave() {
+            // 这里传入 elInput.value，即用户看见的算式
+            addToHistory(currentBigInt, elInput.value);
+            
+            const btn = document.getElementById('btnSave');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '✅ 已存';
+            btn.classList.add('btn-success');
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.classList.remove('btn-success');
+            }, 800);
+        }
+
+        function renderHistoryUI() {
+            const list = getHistory();
+            elHistoryList.innerHTML = '';
+
+            if (list.length === 0) {
+                elHistoryList.innerHTML = '<li style="text-align:center; color:#ccc; padding:10px;">暂无历史记录</li>';
+                return;
+            }
+
+            list.forEach(item => {
+                const li = document.createElement('li');
+                li.className = 'history-item';
+                li.innerHTML = `
+                    <div class="h-expr" title="${item.expr}">${item.expr}</div>
+                    <div class="h-meta-row">
+                        <div class="h-result">
+                            <span class="h-arrow">↳</span>
+                            <span class="h-val-hex">${item.hex}</span>
+                            <span class="h-val-dec">(${item.dec})</span>
+                        </div>
+                        <span class="h-time">${item.time}</span>
+                    </div>
+                `;
+                li.onclick = () => restoreHistory(item.expr);
+                elHistoryList.appendChild(li);
+            });
+        }
+
+        function restoreHistory(exprStr) {
+            elInput.value = exprStr; 
+            handleInput();
+            
+            elInput.style.backgroundColor = '#f0fdf4';
+            setTimeout(() => elInput.style.backgroundColor = '', 300);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function clearHistory() {
+            if(confirm('确定清空所有历史记录吗？')) {
+                localStorage.removeItem(HISTORY_KEY);
+                renderHistoryUI();
+            }
+        }
+
         function showError(msg) {
             const t = document.getElementById('errorToast');
             t.textContent = msg;
@@ -600,10 +749,11 @@
         function copyToClip(elemId) {
             const text = document.getElementById(elemId).textContent;
             navigator.clipboard.writeText(text).then(() => {
-                const original = document.getElementById(elemId).style.color;
-                document.getElementById(elemId).style.color = '#10b981'; // green
+                const el = document.getElementById(elemId);
+                const originalColor = el.style.color;
+                el.style.color = '#10b981';
                 setTimeout(() => {
-                    document.getElementById(elemId).style.color = original;
+                    el.style.color = originalColor || '#1e293b';
                 }, 500);
             });
         }
